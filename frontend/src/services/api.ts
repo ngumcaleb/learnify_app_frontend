@@ -4,8 +4,12 @@ import axios from 'axios'
 import type { InternalAxiosRequestConfig } from 'axios'
 
 
-const BASE_URL = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:5000/api'
+
+const BASE_URL =
+  (import.meta as any).env?.VITE_API_BASE_URL || 'https://nck.pythonanywhere.com/api'
 const API_KEY = (import.meta as any).env?.VITE_API_KEY || 'test-api-key-12345'
+
+
 const api = axios.create({ baseURL: BASE_URL })
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   config.headers = config.headers || {}
